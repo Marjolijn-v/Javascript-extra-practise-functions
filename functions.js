@@ -8,6 +8,11 @@
 // 0 geeft false
 // 300 geeft true
 
+function biggerThan(a) {
+    return a > 0;
+}
+
+console.log(biggerThan(-3));
 
 
 /* Opdracht 2 */
@@ -17,6 +22,13 @@
 // 8 en 92 geeft false
 // 89 en 14 geeft true
 
+function addUp(a, b) {
+    return (a + b) > 100;
+}
+
+const outcome = addUp(89, 23);
+console.log(outcome);
+
 
 
 /* Opdracht 3 */
@@ -25,7 +37,14 @@
 // "de kat krabt de krullen van de trap" geeft "De kat krabt de krullen van de trap"
 // "programmeren is super leuk!" geeft "Programmeren is super leuk!"
 
+function startCapital(sentence) {
+    const firstLetter = sentence[0];
+    const rest = sentence.slice(1);
+    return firstLetter.toUpperCase() + rest;
+}
 
+const result = startCapital("de kat krabt de krullen van de trap");
+console.log(result);
 
 /* Opdracht 4 */
 // Schrijf een functie die een argument verwacht en het datatype teruggeeft (boolean, object, undefined, number, string,function)
@@ -34,6 +53,18 @@
 // undefined geeft undefined
 // "Hallo" geeft string
 // [1, 2, 3] geeft object (ja echt!)
+
+function dataType(data) {
+    return typeof data;
+}
+
+const dataType1 = dataType({ name: 1 });
+const dataType2 = dataType(undefined);
+const dataType3 = dataType("Hallo");
+const dataType4 = dataType([1, 2, 3]);
+
+console.log(dataType1, dataType2, dataType3, dataType4);
+
 
 
 
