@@ -75,7 +75,17 @@ console.log(dataType1, dataType2, dataType3, dataType4);
 // ["abra", "cadabra"] geeft "abracadabra"
 // ["a", "b", "c", "d", "e"] geeft "abcde"
 
+function allStrings(stringArray) {
+    let result = "";
 
+    for (let i = 0; i < stringArray.length; i++) {
+        result = result + stringArray[i];
+    }
+    return result;
+}
+
+console.log(allStrings(["abra", "cadabra"]));
+console.log(allStrings(["a", "b", "c", "d", "e"]));
 
 /* Opdracht 6 */
 // Schrijf een functie die een zin verwacht en het langste woord uit die zin teruggeeft. Als er meerdere woorden het langst zijn, wordt het laatste langste woord terug gegeven.
@@ -84,6 +94,29 @@ console.log(dataType1, dataType2, dataType3, dataType4);
 // "De eindopdracht telt voor 30 ECTS" geeft "eindopdracht"
 // "Een API staat voor Application Programming Interface. Met deze technologie zul je vaak gaan werken." geeft "technologie"
 
+// maak van de zin een array
+// ga alle woorden uit de array bij langs
+// check bij ieder woord of het langer is dan het vorige woord
+// return het langste woord
+
+function longestWord(sentence) {
+    let words = "";
+    const makeArray = sentence.split(" ");
+
+
+    for (let i = 0; i < makeArray.length; i++) {
+        const longWord = makeArray[i];
+
+        if (longWord.length >= words.length) {
+            words = longWord;
+        }
+    }
+    return words;
+}
+
+console.log(longestWord("Frontend web development"));
+console.log(longestWord("De eindopdracht telt voor 30 ECTS"));
+console.log(longestWord("Een API staat voor Application Programming Interface. Met deze technologie zul je vaak gaan werken."));
 
 // -------------------------------  LEVEL 2
 
@@ -94,6 +127,20 @@ console.log(dataType1, dataType2, dataType3, dataType4);
 // "koekje" geeft "ejkeok"
 // "vrienden" geeft "nedneirv"
 
+// maak van het woord een array met losse letters
+// draai de volgorde van de array om
+// plak alle losse letters uit de array weer aan elkaar vast
+
+// function reversedWords(word) {
+//     const letterArray = word.split("");
+//     const reversedArray = letterArray.reverse();
+//     const joinLetters = reversedArray.join("");
+//
+//     return joinLetters;
+// }
+//
+// console.log(reversedWords("koekje"));
+// console.log(reversedWords("vrienden"));
 
 
 // 6b. Schrijf een functie die een woord verwacht checkt of dit woord een palindroom is. Een palindroom is een
@@ -104,6 +151,27 @@ console.log(dataType1, dataType2, dataType3, dataType4);
 // "madam" geeft true
 // "vrienden" geeft false
 
+// sla een woord op
+// draai dit woord om
+// check of het omgedraaide woord hetzelfde is als het opgeslagen woord
+// zo ja: true, zo niet: false
+
+function isWordPalindrome(word) {
+    const makeLetterArray = word.split("");
+    const reverseLetters = makeLetterArray.reverse();
+    const reversedWord = reverseLetters.join("");
+
+    if (word === reversedWord) {
+        return "true";
+    } else {
+        return "false";
+    }
+
+}
+
+console.log(isWordPalindrome("lepel"));
+console.log(isWordPalindrome("madam"));
+console.log(isWordPalindrome("vrienden"));
 
 
 /* Opdracht 7 */
@@ -113,6 +181,19 @@ console.log(dataType1, dataType2, dataType3, dataType4);
 // "Hans en marietje lopen naar de supermarkt" en "e" geeft 6
 // "Hans is zijn mondkapje vergeten" en "a" geeft 2
 
+function numberOfLetters(sentence,letter) {
+    let allSameLetters = 0;
+
+    for (let i = 0; i < sentence.length; i++) {
+        if (sentence[i] === letter) {
+            allSameLetters = allSameLetters + 1;
+        }
+    }
+    return allSameLetters;
+}
+
+console.log(numberOfLetters("Hans en marietje lopen naar de supermarkt","e"));
+console.log(numberOfLetters("Hans is zijn mondkapje vergeten","a"));
 
 
 /* Opdracht 8 */
@@ -121,6 +202,7 @@ console.log(dataType1, dataType2, dataType3, dataType4);
 // ---- Verwachte (mogelijke) uitkomsten:
 // iizdX7Ax
 // gajxBhGs
+
 
 
 
